@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maham Haseeb — Tech Recruitment · Pakistan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root {
+  --white:   #F9F9F7;
+  --black:   #141414;
+  --ink:     #2a2a2a;
+  --ink2:    #555;
+  --muted:   #999;
+  --line:    #E5E4E0;
+  --green:   #1B4332;
+  --green2:  #2D6A4F;
+  --green3:  #52B788;
+  --gold:    #C9963A;
+  --gold2:   #E6B86A;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ─── TOPBAR ─── */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: box-shadow 0.2s;
+}
+.topbar.scrolled { box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
+.tb-brand {
+  display: flex; align-items: center; gap: 10px;
+}
+.tb-mark {
+  width: 32px; height: 32px; background: var(--green);
+  border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  font-family: 'Instrument Serif', serif; font-size: 15px; color: var(--gold2);
+}
+.tb-name { font-size: 13px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-cta {
+  background: var(--green); color: #fff;
+  font-size: 12px; font-weight: 500; padding: 9px 22px;
+  border-radius: 4px; border: none; cursor: pointer;
+  font-family: 'Inter', sans-serif; transition: background 0.18s;
+}
+.tb-cta:hover { background: var(--green2); }
+
+/* ─── HERO ─── */
+.hero {
+  padding: 96px 60px 88px;
+  max-width: 100%;
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner { max-width: 820px; }
+.hero-pre {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 32px;
+}
+.live-dot {
+  width: 6px; height: 6px; background: #3ecf8e;
+  border-radius: 50%; animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* THE SIGNATURE ELEMENT: question-first hero */
+.hero-question {
+  font-family: 'Instrument Serif', serif;
+  font-size: 52px; line-height: 1.08;
+  color: var(--black); margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+.hero-question em {
+  font-style: italic; color: var(--green);
+}
+.hero-answer {
+  font-size: 16px; color: var(--ink2); font-weight: 300;
+  line-height: 1.75; max-width: 560px; margin-bottom: 44px;
+}
+.hero-answer strong { color: var(--ink); font-weight: 500; }
+.hero-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--green); color: #fff;
+  font-size: 13px; font-weight: 500; padding: 13px 30px;
+  border-radius: 5px; border: none; cursor: pointer;
+  font-family: 'Inter', sans-serif; transition: background 0.18s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--green2); }
+.btn-ghost {
+  font-size: 13px; color: var(--muted);
+  border: 1px solid var(--line); padding: 12px 24px;
+  border-radius: 5px; cursor: pointer; background: none;
+  font-family: 'Inter', sans-serif; transition: all 0.18s;
+  display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--ink2); color: var(--ink); }
+.hero-note { font-size: 11px; color: var(--muted); margin-top: 14px; }
+
+/* ─── PROOF STRIP ─── */
+.proof {
+  padding: 0 60px;
+  border-bottom: 1px solid var(--line);
+}
+.proof-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-left: 1px solid var(--line);
+}
+.proof-cell {
+  padding: 36px 32px;
+  border-right: 1px solid var(--line);
+}
+.proof-num {
+  font-family: 'Instrument Serif', serif;
+  font-size: 38px; color: var(--green); line-height: 1;
+  margin-bottom: 6px;
+}
+.proof-label { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* ─── SECTIONS SHARED ─── */
+.section { padding: 80px 60px; border-bottom: 1px solid var(--line); }
+.section:last-of-type { border-bottom: none; }
+.sec-eyebrow {
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--green3); font-weight: 500; margin-bottom: 10px;
+}
+.sec-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 36px; color: var(--black); margin-bottom: 6px;
+  line-height: 1.15; letter-spacing: -0.01em;
+}
+.sec-sub { font-size: 14px; color: var(--muted); font-weight: 300; margin-bottom: 44px; }
+
+/* ─── WHAT WE PLACE ─── */
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.role-cell {
+  background: var(--white);
+  padding: 26px 28px;
+  position: relative;
+}
+.role-cell-label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--muted); margin-bottom: 8px;
+}
+.role-cell-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 20px; color: var(--ink); margin-bottom: 10px;
+}
+.role-cell-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag {
+  font-size: 11px; padding: 3px 10px; border-radius: 3px;
+}
+.tag-green { background: rgba(27,67,50,0.07); color: var(--green2); }
+.tag-gold  { background: rgba(201,150,58,0.09); color: #8a6020; }
+.tag-grey  { background: rgba(0,0,0,0.05); color: var(--ink2); }
+.other-note {
+  font-size: 13px; color: var(--ink2); line-height: 1.8;
+  padding: 20px 24px;
+  background: rgba(27,67,50,0.03);
+  border-radius: 6px;
+  border-left: 3px solid var(--green3);
+}
+
+/* ─── HOW IT WORKS ─── */
+.how-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.how-steps { }
+.how-step {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 0 16px;
+  margin-bottom: 0;
+}
+.how-step-left {
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 3px;
+}
+.how-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--line); border: 2px solid var(--green3);
+  flex-shrink: 0;
+}
+.how-dot.filled { background: var(--green); border-color: var(--green); }
+.how-line {
+  width: 1px; flex: 1; background: var(--line);
+  min-height: 20px; margin-top: 3px;
+}
+.how-step.last .how-line { display: none; }
+.how-content { padding-bottom: 28px; }
+.how-step-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+.how-step-body { font-size: 13px; color: var(--ink2); line-height: 1.75; }
+.how-aside {
+  background: var(--green);
+  border-radius: 10px;
+  padding: 36px 32px;
+  position: sticky; top: 80px;
+}
+.aside-label {
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); margin-bottom: 20px;
+}
+.aside-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-bottom: 16px; padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.aside-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.aside-icon {
+  width: 32px; height: 32px; background: rgba(255,255,255,0.08);
+  border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.aside-text { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.65; }
+.aside-text strong { color: #fff; display: block; margin-bottom: 2px; font-size: 13px; }
+
+/* ─── PLACEMENTS ─── */
+.placements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.placement-card {
+  border: 1px solid var(--line);
+  border-radius: 8px; overflow: hidden;
+}
+.pc-head {
+  background: var(--black); padding: 18px 20px;
+}
+.pc-role {
+  font-family: 'Instrument Serif', serif;
+  font-size: 17px; color: #fff; margin-bottom: 2px;
+}
+.pc-company { font-size: 10px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.06em; }
+.pc-body { padding: 18px 20px; }
+.pc-nums { display: flex; gap: 20px; margin-bottom: 10px; }
+.pc-num-val {
+  font-family: 'Instrument Serif', serif;
+  font-size: 24px; color: var(--green); line-height: 1;
+}
+.pc-num-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+.pc-note {
+  font-size: 12px; color: var(--ink2); line-height: 1.7;
+  border-top: 1px solid var(--line); padding-top: 10px;
+}
+
+/* ─── OPEN ROLES ─── */
+.open-roles-wrap { }
+.or-live {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11px; color: var(--muted); margin-bottom: 20px;
+}
+.or-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px; margin-bottom: 12px;
+}
+.or-card {
+  border: 1px solid var(--line); border-radius: 7px;
+  padding: 16px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; background: var(--white);
+  transition: border-color 0.18s;
+}
+.or-card:hover { border-color: var(--green3); }
+.or-title { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+.or-meta { font-size: 11px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+.or-badge {
+  font-size: 9px; background: rgba(27,67,50,0.08); color: var(--green2);
+  padding: 3px 9px; border-radius: 3px;
+  border: 1px solid rgba(27,67,50,0.12); white-space: nowrap;
+}
+.or-empty {
+  border: 1px dashed var(--line); border-radius: 7px;
+  padding: 24px; text-align: center; font-size: 13px; color: var(--muted);
+}
+.or-admin { font-size: 10px; color: var(--muted); text-align: right; margin-top: 6px; cursor: pointer; }
+.or-admin:hover { color: var(--ink); }
+.admin-box {
+  background: rgba(27,67,50,0.04); border: 1px solid var(--line);
+  border-radius: 8px; padding: 20px 22px; margin-top: 12px;
+}
+.admin-box h4 { font-size: 12px; font-weight: 500; color: var(--ink); margin-bottom: 14px; }
+.a-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.a-inp {
+  width: 100%; padding: 9px 12px;
+  border: 1px solid var(--line); border-radius: 5px;
+  font-size: 12px; font-family: 'Inter', sans-serif;
+  outline: none; background: #fff; color: var(--ink);
+}
+.a-inp:focus { border-color: var(--green3); }
+.a-btn {
+  background: var(--green); color: #fff; border: none;
+  padding: 9px 18px; border-radius: 5px; font-size: 12px;
+  font-family: 'Inter', sans-serif; cursor: pointer;
+}
+.a-list { list-style: none; margin-top: 12px; }
+.a-list li {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 0; border-bottom: 1px solid var(--line);
+  font-size: 12px; color: var(--ink2);
+}
+.a-list li:last-child { border-bottom: none; }
+.a-rm {
+  background: rgba(180,0,0,0.06); color: #b00;
+  border: 1px solid rgba(180,0,0,0.12); padding: 3px 9px;
+  border-radius: 3px; font-size: 11px; cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ─── FEE ─── */
+.fee-box {
+  background: var(--black); border-radius: 10px;
+  padding: 44px 48px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  align-items: center;
+}
+.fee-left {}
+.fee-number {
+  font-family: 'Instrument Serif', serif;
+  font-size: 72px; color: var(--gold2); line-height: 1;
+  margin-bottom: 4px;
+}
+.fee-desc { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.65; }
+.fee-right {}
+.fee-point {
+  display: flex; gap: 12px; align-items: flex-start;
+  margin-bottom: 16px;
+}
+.fee-point:last-child { margin-bottom: 0; }
+.fee-check { color: var(--green3); font-size: 13px; flex-shrink: 0; margin-top: 2px; }
+.fee-text { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.65; }
+.fee-text strong { color: #fff; }
+
+/* ─── CONTACT ─── */
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  align-items: start;
+}
+.contact-left {}
+.contact-tagline {
+  font-family: 'Instrument Serif', serif;
+  font-size: 32px; color: var(--black); margin-bottom: 16px;
+  line-height: 1.2; letter-spacing: -0.01em;
+}
+.contact-body { font-size: 14px; color: var(--ink2); line-height: 1.8; margin-bottom: 28px; }
+.contact-links { display: flex; flex-direction: column; gap: 8px; }
+.ct-link {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--ink2);
+  padding: 11px 16px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--white);
+  transition: border-color 0.18s;
+}
+.ct-link:hover { border-color: var(--green3); color: var(--ink); }
+.ct-link-icon { font-size: 15px; width: 20px; text-align: center; }
+.contact-right {
+  background: var(--green); border-radius: 10px; padding: 36px 32px;
+}
+.cr-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+.cr-list { list-style: none; margin-bottom: 28px; }
+.cr-list li {
+  display: flex; gap: 10px; padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  font-size: 13px; color: rgba(255,255,255,0.6);
+}
+.cr-list li:last-child { border-bottom: none; }
+.cr-arrow { color: var(--green3); flex-shrink: 0; }
+.contact-cta {
+  display: block; background: var(--gold); color: var(--black);
+  font-size: 13px; font-weight: 500; padding: 14px;
+  border-radius: 6px; text-align: center;
+  font-family: 'Inter', sans-serif; transition: background 0.18s;
+}
+.contact-cta:hover { background: var(--gold2); }
+
+/* ─── ABOUT STRIP ─── */
+.about-strip {
+  padding: 48px 60px;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 32px;
+  align-items: center;
+}
+.about-avatar {
+  width: 64px; height: 64px; background: var(--green);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Instrument Serif', serif; font-size: 26px; color: var(--gold2);
+  font-weight: 400; flex-shrink: 0;
+}
+.about-mid {}
+.about-name { font-family: 'Instrument Serif', serif; font-size: 20px; color: var(--black); margin-bottom: 3px; }
+.about-bio { font-size: 13px; color: var(--ink2); line-height: 1.7; max-width: 520px; }
+.about-bio em { color: var(--green2); font-style: italic; }
+.about-right { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.about-badge {
+  font-size: 10px; color: var(--muted); background: rgba(0,0,0,0.04);
+  border: 1px solid var(--line); border-radius: 4px; padding: 4px 10px; white-space: nowrap;
+}
+
+/* ─── CALENDLY BTN ─── */
+.btn-calendly {
+  background: transparent; color: var(--green2);
+  font-size: 13px; font-weight: 500; padding: 12px 24px;
+  border-radius: 5px; border: 1.5px solid var(--green3);
+  cursor: pointer; font-family: 'Inter', sans-serif;
+  transition: all 0.18s; display: inline-block; white-space: nowrap;
+}
+.btn-calendly:hover { background: var(--green); color: #fff; border-color: var(--green); }
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 28px 60px;
+  border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; color: var(--muted);
+  flex-wrap: wrap; gap: 10px;
+}
+footer a { color: var(--muted); }
+footer a:hover { color: var(--ink); }
+
+/* ─── MOBILE FIRST: 768px ─── */
+@media (max-width: 768px) {
+  /* Topbar */
+  .topbar { padding: 12px 16px; }
+  .tb-name { display: none; }
+  .topbar > div:last-child { gap: 6px; }
+  .topbar > div:last-child a:first-child { display: none; } /* hide "Book a Call" in topbar on mobile */
+  .tb-cta { padding: 8px 16px; font-size: 12px; }
+
+  /* About strip */
+  .about-strip {
+    grid-template-columns: auto 1fr;
+    gap: 14px; padding: 24px 16px;
+  }
+  .about-avatar { width: 48px; height: 48px; font-size: 20px; }
+  .about-name { font-size: 16px; }
+  .about-bio { font-size: 12px; }
+  .about-right { display: none; }
+
+  /* Hero */
+  .hero { padding: 44px 16px 40px; max-width: 100%; }
+  .hero-pre { font-size: 10px; margin-bottom: 20px; }
+  .hero-question { font-size: 30px; line-height: 1.1; }
+  .hero-answer { font-size: 14px; margin-bottom: 28px; }
+  .hero-actions { flex-direction: column; gap: 10px; }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-calendly { width: 100%; text-align: center; padding: 14px; font-size: 14px; }
+  .hero-note { font-size: 10px; }
+
+  /* Proof strip */
+  .proof { padding: 0 16px; }
+  .proof-inner { grid-template-columns: 1fr 1fr; }
+  .proof-cell { padding: 22px 16px; }
+  .proof-num { font-size: 28px; }
+  .proof-label { font-size: 11px; }
+
+  /* Sections */
+  .section { padding: 44px 16px; }
+  .sec-title { font-size: 26px; }
+  .sec-sub { font-size: 13px; margin-bottom: 28px; }
+
+  /* What we place */
+  .roles-grid { grid-template-columns: 1fr; }
+  .role-cell { padding: 20px 18px; }
+
+  /* How it works */
+  .how-grid { grid-template-columns: 1fr; gap: 32px; }
+  .how-aside { position: static; border-radius: 8px; }
+  .aside-item { gap: 10px; margin-bottom: 12px; padding-bottom: 12px; }
+
+  /* Placements */
+  .placements-grid { grid-template-columns: 1fr; }
+  .pc-head { padding: 14px 16px; }
+  .pc-role { font-size: 15px; }
+  .pc-body { padding: 14px 16px; }
+  .pc-num-val { font-size: 20px; }
+
+  /* Open roles */
+  .or-grid { grid-template-columns: 1fr; }
+  .a-row { grid-template-columns: 1fr; }
+  .admin-box { padding: 16px; }
+
+  /* Fee box */
+  .fee-box {
+    grid-template-columns: 1fr;
+    padding: 28px 20px; gap: 24px;
+  }
+  .fee-number { font-size: 56px; }
+  .fee-desc { font-size: 13px; }
+  .fee-text { font-size: 12px; }
+
+  /* Contact */
+  .contact-wrap { grid-template-columns: 1fr; gap: 28px; }
+  .contact-tagline { font-size: 24px; }
+  .contact-body { font-size: 13px; }
+  .ct-link { font-size: 12px; }
+  .contact-right { padding: 24px 20px; }
+
+  /* Footer */
+  footer { padding: 20px 16px; flex-direction: column; gap: 6px; text-align: center; }
+}
+
+/* ─── EXTRA SMALL: 400px ─── */
+@media (max-width: 400px) {
+  .hero-question { font-size: 26px; }
+  .proof-inner { grid-template-columns: 1fr 1fr; }
+  .proof-num { font-size: 24px; }
+  .fee-number { font-size: 44px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar" id="topbar">
+  <div class="tb-brand">
+    <div class="tb-mark">M</div>
+    <span class="tb-name">Maham Haseeb — Recruitment Specialist</span>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <a href="https://calendly.com/mahamhiringhub" target="_blank" style="font-size:12px;color:var(--green2);border:1px solid var(--line);padding:8px 16px;border-radius:4px;font-family:'Inter',sans-serif;font-weight:500;transition:border-color 0.18s;" onmouseover="this.style.borderColor='var(--green3)'" onmouseout="this.style.borderColor='var(--line)'">Book a Call</a>
+    <a href="mailto:mahamhiringhub@gmail.com?subject=Hiring Request" class="tb-cta">Send Your JD →</a>
+  </div>
+</header>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip">
+  <div class="about-avatar">M</div>
+  <div class="about-mid">
+    <div class="about-name">Maham Haseeb</div>
+    <div class="about-bio">BBA Hons in Human Resources — recruitment has been my profession since day one, not a career pivot. I founded Maham's Hiring Hub in 2026 after seeing how broken hiring was from both sides: <em>companies drowning in irrelevant CVs, strong candidates invisible to the right employers.</em> I built a better system — a personally vetted database of 400+ tech professionals across Pakistan, and a process that delivers the right hire in days, not months.</div>
+  </div>
+  <div class="about-right">
+    <span class="about-badge">📍 Rawalpindi, Pakistan</span>
+    <span class="about-badge">🎓 BBA Hons · Human Resources</span>
+    <span class="about-badge">🏢 Founded 2026</span>
+    <a href="https://linkedin.com/in/maham-h-89852a1ab" target="_blank" class="about-badge" style="color:var(--green2);border-color:rgba(27,67,50,0.2);">LinkedIn ↗</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-inner">
+  <div class="hero-pre">
+    <div class="live-dot"></div>
+    Taking new clients · Pakistan-wide
+  </div>
+  <h1 class="hero-question">
+    Still spending weeks<br>finding the <em>right hire?</em>
+  </h1>
+  <p class="hero-answer">
+    Share your JD — get <strong>3–4 pre-screened, interview-ready candidates</strong> in 72 hours.<br>
+    Pay only when you hire. Zero upfront. Zero risk.
+  </p>
+  <div class="hero-actions">
+    <a href="mailto:mahamhiringhub@gmail.com?subject=Hiring Request — [Role]&body=Hi Maham,%0A%0ARole:%0ASkills / Stack:%0ACity or Remote:%0ASalary Budget:%0AHow urgently do you need someone?%0A%0ARegards," class="btn-primary">Send Your JD →</a>
+    <a href="https://calendly.com/mahamhiringhub" target="_blank" class="btn-calendly">Book a 10-Min Call</a>
+  </div>
+  <p class="hero-note">Maham Haseeb · BBA Hons Human Resources · Rawalpindi · mahamhiringhub@gmail.com</p>
+</div>
+</section>
+
+<!-- PROOF STRIP -->
+<div class="proof">
+  <div class="proof-inner">
+    <div class="proof-cell">
+      <div class="proof-num" data-target="400" data-suffix="+">400+</div>
+      <div class="proof-label">Pre-vetted candidates<br>in the active database</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-num" data-target="7">7</div>
+      <div class="proof-label">Successful placements<br>in 2026</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-num">72h</div>
+      <div class="proof-label">Average shortlist<br>delivery time</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-num">30d</div>
+      <div class="proof-label">Free replacement<br>guarantee</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT WE PLACE -->
+<section class="section">
+  <div class="sec-eyebrow">Specialization</div>
+  <h2 class="sec-title">What we recruit for</h2>
+  <p class="sec-sub">Tech-first, Pakistan-wide. Every candidate personally screened.</p>
+
+  <div class="roles-grid">
+    <div class="role-cell">
+      <div class="role-cell-label">Primary Specialization</div>
+      <div class="role-cell-title">Developers</div>
+      <div class="role-cell-tags">
+        <span class="tag tag-green">MERN Stack</span>
+        <span class="tag tag-green">.NET / .NET Core</span>
+        <span class="tag tag-green">Laravel / PHP</span>
+        <span class="tag tag-green">Node.js</span>
+        <span class="tag tag-green">React / Next.js</span>
+        <span class="tag tag-green">Flutter</span>
+        <span class="tag tag-green">React Native</span>
+        <span class="tag tag-green">Angular</span>
+        <span class="tag tag-green">Python</span>
+      </div>
+    </div>
+    <div class="role-cell">
+      <div class="role-cell-label">Primary Specialization</div>
+      <div class="role-cell-title">QA Engineers</div>
+      <div class="role-cell-tags">
+        <span class="tag tag-gold">Manual Testing</span>
+        <span class="tag tag-gold">Selenium</span>
+        <span class="tag tag-gold">Cypress</span>
+        <span class="tag tag-gold">Playwright</span>
+        <span class="tag tag-gold">Postman / API</span>
+        <span class="tag tag-gold">JMeter</span>
+        <span class="tag tag-gold">Appium</span>
+        <span class="tag tag-gold">Performance Testing</span>
+      </div>
+    </div>
+    <div class="role-cell">
+      <div class="role-cell-label">Also Available</div>
+      <div class="role-cell-title">Other Functions</div>
+      <div class="role-cell-tags">
+        <span class="tag tag-grey">Human Resources</span>
+        <span class="tag tag-grey">Operations</span>
+        <span class="tag tag-grey">Sales</span>
+        <span class="tag tag-grey">Admin</span>
+        <span class="tag tag-grey">Finance Support</span>
+      </div>
+    </div>
+  </div>
+  <p class="other-note">Hiring for a role not listed? We support general Pakistan hiring with the same rigour — thorough screening, honest salary alignment, fast delivery.</p>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="sec-eyebrow">Process</div>
+  <h2 class="sec-title">From JD to hired — in under a week</h2>
+  <p class="sec-sub">Every candidate is already screened before your JD arrives. Matching starts immediately.</p>
+
+  <div class="how-grid">
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step-left"><div class="how-dot filled"></div><div class="how-line"></div></div>
+        <div class="how-content">
+          <div class="how-step-title">You share the JD</div>
+          <div class="how-step-body">Role, stack or function, city, salary budget. Takes five minutes. No forms, no onboarding process — just an email.</div>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-left"><div class="how-dot filled"></div><div class="how-line"></div></div>
+        <div class="how-content">
+          <div class="how-step-title">3–4 candidates delivered in 72 hours</div>
+          <div class="how-step-body">Every profile is already pre-screened — technical fit, communication, salary alignment, and availability confirmed before you see the CV. No noise.</div>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-left"><div class="how-dot filled"></div><div class="how-line"></div></div>
+        <div class="how-content">
+          <div class="how-step-title">You interview only the right people</div>
+          <div class="how-step-body">All scheduling and candidate communication is handled. You walk in, assess, decide.</div>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-left"><div class="how-dot filled"></div><div class="how-line"></div></div>
+        <div class="how-content">
+          <div class="how-step-title">Offer and close</div>
+          <div class="how-step-body">Negotiation and joining coordination supported end-to-end.</div>
+        </div>
+      </div>
+      <div class="how-step last">
+        <div class="how-step-left"><div class="how-dot"></div></div>
+        <div class="how-content">
+          <div class="how-step-title">Pay only when you hire</div>
+          <div class="how-step-body">10% fee, invoice on joining. Zero cost if no hire happens.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-aside">
+      <div class="aside-label">What "pre-vetted" actually means</div>
+      <div class="aside-item">
+        <div class="aside-icon">📄</div>
+        <div class="aside-text"><strong>CV reviewed</strong>Stack, experience, project quality — filtered before any contact is made.</div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-icon">📞</div>
+        <div class="aside-text"><strong>Live screening call</strong>Communication quality, expectations, reason for switch.</div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-icon">⚙️</div>
+        <div class="aside-text"><strong>Technical depth verified</strong>No padded CVs. Stack claims tested directly.</div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-icon">💰</div>
+        <div class="aside-text"><strong>Salary confirmed</strong>Actual expectation — no surprises at offer stage.</div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-icon">📅</div>
+        <div class="aside-text"><strong>Availability locked</strong>Notice period and joining date confirmed upfront.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACEMENTS -->
+<section class="section">
+  <div class="sec-eyebrow">Track Record · 2026</div>
+  <h2 class="sec-title">Recent placements</h2>
+  <p class="sec-sub">Every role below was sourced, screened, and closed personally.</p>
+
+  <div class="placements-grid">
+    <div class="placement-card">
+      <div class="pc-head">
+        <div class="pc-role">Senior Developers × 2</div>
+        <div class="pc-company">Full Stack · Islamabad Startup</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-nums">
+          <div><div class="pc-num-val">5</div><div class="pc-num-lbl">Days to close</div></div>
+          <div><div class="pc-num-val">3</div><div class="pc-num-lbl">CVs sent</div></div>
+          <div><div class="pc-num-val">2</div><div class="pc-num-lbl">Hired</div></div>
+        </div>
+        <div class="pc-note">Role had been open 3 weeks with no suitable hire. Closed in 5 days — client saved an estimated 30+ hours of screening. Both candidates joined immediately.</div>
+      </div>
+    </div>
+    <div class="placement-card">
+      <div class="pc-head">
+        <div class="pc-role">Junior Developers × 2</div>
+        <div class="pc-company">MERN · Bilytica</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-nums">
+          <div><div class="pc-num-val">7</div><div class="pc-num-lbl">Days to close</div></div>
+          <div><div class="pc-num-val">4</div><div class="pc-num-lbl">CVs sent</div></div>
+          <div><div class="pc-num-val">2</div><div class="pc-num-lbl">Hired</div></div>
+        </div>
+        <div class="pc-note">Both positions filled simultaneously — client needed MERN stack with immediate availability. Zero back-and-forth. Joined within 2 weeks of offer.</div>
+      </div>
+    </div>
+    <div class="placement-card">
+      <div class="pc-head">
+        <div class="pc-role">HR Executive</div>
+        <div class="pc-company">HR Operations · PayPeople</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-nums">
+          <div><div class="pc-num-val">4</div><div class="pc-num-lbl">Days to close</div></div>
+          <div><div class="pc-num-val">3</div><div class="pc-num-lbl">CVs sent</div></div>
+          <div><div class="pc-num-val">1</div><div class="pc-num-lbl">Hired</div></div>
+        </div>
+        <div class="pc-note">Required rare tool-specific experience — PayPeople, myHCM. Exact match found and placed in 4 days. Immediate joining, strong first-week feedback from client.</div>
+      </div>
+    </div>
+    <div class="placement-card">
+      <div class="pc-head">
+        <div class="pc-role">QA Engineers × 3</div>
+        <div class="pc-company">Multiple Roles · Software House</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-nums">
+          <div><div class="pc-num-val">10</div><div class="pc-num-lbl">Days active</div></div>
+          <div><div class="pc-num-val">8+</div><div class="pc-num-lbl">Interviews</div></div>
+          <div><div class="pc-num-val">3</div><div class="pc-num-lbl">Placed</div></div>
+        </div>
+        <div class="pc-note">End-to-end coordination across a full hiring drive — scheduling, candidate comms, offer negotiation handled entirely. All 3 joined within 2 weeks, zero dropouts.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN ROLES -->
+<section class="section">
+  <div class="sec-eyebrow">Live Opportunities</div>
+  <h2 class="sec-title">Roles we're actively filling</h2>
+  <p class="sec-sub">Updated directly. If your role isn't listed, send the JD — we'll match from the database immediately.</p>
+
+  <div class="open-roles-wrap">
+    <div class="or-live">
+      <div class="live-dot"></div>
+      Live — updated by Maham
+    </div>
+    <div id="roles-display"></div>
+    <div class="or-admin" onclick="toggleAdmin()">⚙ Manage roles</div>
+    <div class="admin-box" id="admin-box" style="display:none;">
+      <h4>Add / Remove Roles</h4>
+      <div class="a-row">
+        <input class="a-inp" id="r-title" placeholder="Role e.g. Senior Laravel Developer">
+        <input class="a-inp" id="r-co" placeholder="Company (optional)">
+      </div>
+      <div class="a-row">
+        <input class="a-inp" id="r-loc" placeholder="City e.g. Lahore / Remote">
+        <input class="a-inp" id="r-sal" placeholder="Salary e.g. 120k–180k">
+      </div>
+      <input class="a-inp" id="r-stk" placeholder="Stack / Skills" style="margin-bottom:10px;">
+      <button class="a-btn" onclick="addRole()">+ Add</button>
+      <ul class="a-list" id="admin-list"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- FEE -->
+<section class="section" style="background:#fff;">
+  <div class="sec-eyebrow">Pricing</div>
+  <h2 class="sec-title">Simple. No surprises.</h2>
+  <p class="sec-sub">One fee structure. No retainer. No risk if no hire happens.</p>
+
+  <div class="fee-box">
+    <div class="fee-left">
+      <div class="fee-number">10%</div>
+      <div class="fee-desc">of the candidate's first agreed gross monthly salary — payable only when they join.</div>
+    </div>
+    <div class="fee-right">
+      <div class="fee-point"><span class="fee-check">✔</span><div class="fee-text"><strong>Zero upfront cost</strong>No retainer. No fee unless a hire happens.</div></div>
+      <div class="fee-point"><span class="fee-check">✔</span><div class="fee-text"><strong>Invoice on joining day</strong>Payment due within 7 days of joining confirmation.</div></div>
+      <div class="fee-point"><span class="fee-check">✔</span><div class="fee-text"><strong>30-day replacement guarantee</strong>If the hire doesn't work out within 30 days — one free replacement, no questions asked.</div></div>
+      <div class="fee-point"><span class="fee-check">✔</span><div class="fee-text"><strong>Agreement before profiles</strong>A Recruitment Services Agreement is signed before any CVs are shared.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <div class="sec-eyebrow">Get In Touch</div>
+      <div class="contact-tagline">Ready to fill your next role?</div>
+      <p class="contact-body">
+        Share your JD by email. Include the role, required skills, city or remote preference, salary budget, and how urgently you need someone. That's all — shortlisted candidates within 72 hours.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:mahamhiringhub@gmail.com" class="ct-link">
+          <span class="ct-link-icon">✉️</span>
+          mahamhiringhub@gmail.com
+        </a>
+        <a href="https://linkedin.com/in/maham-h-89852a1ab" target="_blank" class="ct-link">
+          <span class="ct-link-icon">💼</span>
+          LinkedIn — Maham Haseeb ↗
+        </a>
+        <a href="https://linkedin.com/company/maham-s-hiring-hub" target="_blank" class="ct-link">
+          <span class="ct-link-icon">🏢</span>
+          Maham's Hiring Hub — Company Page ↗
+        </a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="cr-label">What to include in your JD</div>
+      <ul class="cr-list">
+        <li><span class="cr-arrow">→</span>Job title and seniority level</li>
+        <li><span class="cr-arrow">→</span>Required skills or tech stack</li>
+        <li><span class="cr-arrow">→</span>City or remote preference</li>
+        <li><span class="cr-arrow">→</span>Salary budget</li>
+        <li><span class="cr-arrow">→</span>How urgently you need someone</li>
+      </ul>
+      <a href="mailto:mahamhiringhub@gmail.com?subject=Hiring Request — [Role]&body=Hi Maham,%0A%0ARole:%0ASkills / Stack:%0ACity or Remote:%0ASalary Budget:%0AUrgency:%0A%0APlease share relevant profiles.%0A%0ARegards," class="contact-cta">Send Your JD →</a>
+      <a href="https://calendly.com/mahamhiringhub" target="_blank" style="display:block;margin-top:8px;background:transparent;color:rgba(255,255,255,0.6);font-size:12px;font-weight:400;padding:12px;border-radius:6px;text-align:center;font-family:'Inter',sans-serif;border:1px solid rgba(255,255,255,0.15);transition:all 0.18s;" onmouseover="this.style.color='#fff';this.style.borderColor='rgba(255,255,255,0.4)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.borderColor='rgba(255,255,255,0.15)'">Or book a 10-min intro call</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Maham Haseeb · Maham's Hiring Hub · Rawalpindi, Pakistan</span>
+  <span>
+    <a href="https://linkedin.com/in/maham-h-89852a1ab" target="_blank">LinkedIn</a>
+    &nbsp;·&nbsp;
+    <a href="mailto:mahamhiringhub@gmail.com">mahamhiringhub@gmail.com</a>
+  </span>
+</footer>
+
+<script>
+// Topbar scroll shadow
+window.addEventListener('scroll', () => {
+  document.getElementById('topbar').classList.toggle('scrolled', window.scrollY > 10);
+});
+
+// Counter animation on first view
+const observed = new Set();
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(el => {
+    if (!el.isIntersecting || observed.has(el.target)) return;
+    observed.add(el.target);
+    const target = parseInt(el.target.dataset.target);
+    const suffix = el.target.dataset.suffix || '';
+    let n = 0;
+    const step = Math.max(1, Math.ceil(target / 60));
+    const t = setInterval(() => {
+      n = Math.min(n + step, target);
+      el.target.textContent = n + suffix;
+      if (n >= target) clearInterval(t);
+    }, 16);
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('[data-target]').forEach(el => observer.observe(el));
+
+// ── OPEN ROLES ──
+const RL = 'active-hiring-roles';
+function escH(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+async function loadRoles() {
+  const d = document.getElementById('roles-display');
+  const al = document.getElementById('admin-list');
+  try {
+    const r = await window.storage.get(RL, true);
+    const roles = r ? JSON.parse(r.value) : [];
+    if (!roles.length) {
+      d.innerHTML = '<div class="or-empty">No active roles listed right now. <a href="mailto:mahamhiringhub@gmail.com" style="color:var(--green2);">Send your JD →</a> and we\'ll match immediately.</div>';
+    } else {
+      d.innerHTML = `<div class="or-grid">${roles.map((r,i) => `
+        <div class="or-card">
+          <div>
+            <div class="or-title">${escH(r.title)}</div>
+            <div class="or-meta">
+              ${r.company ? `<span>🏢 ${escH(r.company)}</span>` : ''}
+              <span>📍 ${escH(r.location)}</span>
+              ${r.salary ? `<span>💰 ${escH(r.salary)}</span>` : ''}
+              ${r.stack ? `<span>⚡ ${escH(r.stack)}</span>` : ''}
+            </div>
+          </div>
+          <span class="or-badge">Open</span>
+        </div>`).join('')}</div>`;
+    }
+    if (al) {
+      al.innerHTML = !roles.length
+        ? '<li style="color:var(--muted)">No roles yet</li>'
+        : roles.map((r,i) => `<li><span>${escH(r.title)} — ${escH(r.location)}</span><button class="a-rm" onclick="removeRole(${i})">Remove</button></li>`).join('');
+    }
+  } catch(e) {
+    d.innerHTML = '<div class="or-empty">No active roles right now.</div>';
+  }
+}
+
+async function addRole() {
+  const title = document.getElementById('r-title').value.trim();
+  const co    = document.getElementById('r-co').value.trim();
+  const loc   = document.getElementById('r-loc').value.trim();
+  const sal   = document.getElementById('r-sal').value.trim();
+  const stk   = document.getElementById('r-stk').value.trim();
+  if (!title || !loc) { alert('Role aur location zaroor likhein.'); return; }
+  let roles = [];
+  try { const r = await window.storage.get(RL, true); if(r) roles = JSON.parse(r.value); } catch(e){}
+  roles.push({ title, company: co, location: loc, salary: sal, stack: stk });
+  await window.storage.set(RL, JSON.stringify(roles), true);
+  ['r-title','r-co','r-loc','r-sal','r-stk'].forEach(id => document.getElementById(id).value = '');
+  loadRoles();
+}
+
+async function removeRole(i) {
+  let roles = [];
+  try { const r = await window.storage.get(RL, true); if(r) roles = JSON.parse(r.value); } catch(e){}
+  roles.splice(i, 1);
+  await window.storage.set(RL, JSON.stringify(roles), true);
+  loadRoles();
+}
+
+function toggleAdmin() {
+  const b = document.getElementById('admin-box');
+  b.style.display = b.style.display === 'none' ? 'block' : 'none';
+}
+
+loadRoles();
+</script>
+</body>
+</html>
